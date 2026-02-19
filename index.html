@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Opener</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #0f0f1a; 
+      color: white; 
+      text-align: center; 
+      padding: 20px; 
+      margin: 0; 
+    }
+    h1 { color: #ffcc00; }
+    button { 
+      background: #ff4444; 
+      color: white; 
+      border: none; 
+      padding: 15px 30px; 
+      font-size: 20px; 
+      border-radius: 10px; 
+      margin: 20px; 
+      cursor: pointer; 
+    }
+    #result { 
+      font-size: 28px; 
+      margin: 30px; 
+      min-height: 100px; 
+    }
+    .win { color: #00ff88; animation: glow 1.5s infinite; }
+    .lose { color: #ff5555; }
+    @keyframes glow { 0% { text-shadow: 0 0 10px #00ff88; } 50% { text-shadow: 0 0 30px #00ff88; } 100% { text-shadow: 0 0 10px #00ff88; } }
+  </style>
+</head>
+<body>
+  <h1>Открывай кейс!</h1>
+  <p>Нажми кнопку ниже</p>
+  
+  <button onclick="openCase()">Открыть кейс (бесплатно для теста)</button>
+  
+  <div id="result"></div>
+
+  <script>
+    Telegram.WebApp.ready();
+    Telegram.WebApp.expand();
+
+    function openCase() {
+      document.getElementById('result').innerHTML = "Крутится... 🎰";
+      
+      setTimeout(() => {
+        const rand = Math.random() * 100;
+        let text = "";
+        let cls = "";
+
+        if (rand < 0.5) { // 0.5% — легендарка
+          text = "👑 LEGENDARY GOLDEN KNIFE! Ты король!";
+          cls = "win";
+        } else if (rand < 3) { // 2.5% — эпик
+          text = "🔴 EPIC AK-47 REDLINE! Круто!";
+          cls = "win";
+        } else if (rand < 10) { // 7% — редкий
+          text = "🟣 RARE Gloves! Неплохо...";
+          cls = "win";
+        } else if (rand < 30) { // 20% — uncommon
+          text = "🟡 Uncommon Skin — средняк";
+          cls = "win";
+        } else {
+          text = "😔 Common шлак... в следующий раз повезёт";
+          cls = "lose";
+        }
+
+        document.getElementById('result').innerHTML = `<span class="${cls}">${text}</span><br>Шанс был честный!`;
+      }, 2000); // 2 секунды "анимация"
+    }
+  </script>
+</body>
+</html>
